@@ -1,31 +1,36 @@
-﻿// Define units
-[<Measure>] type km
+﻿[<Measure>] type km
+[<Measure>] type m
 [<Measure>] type mi
+[<Measure>] type ft
 [<Measure>] type h
+[<Measure>] type s
 
-// Conversion constants
-let kmh_to_mph = 0.621371192237334
-let mph_to_kmh = 1.0 / kmh_to_mph
+[<EntryPoint>]
+let main argv =
 
-// Initial value
-let originalSpeed = 123.456<km/h>
-let mutable speed = originalSpeed
+    let kmh_to_mps = 1000.0 / 3600.0
+    let mps_to_mph = 2.23693629
+    let mph_to_fts = 1.46666667
+    let fts_to_kmh = 1.09728
 
-let iterations = 50
+    let originalSpeed = 123.456<km/h>
+    let mutable speed = originalSpeed
 
-printfn "Original value: %A" originalSpeed
+    let iterations = 1000
 
-for i in 1 .. iterations do
-    // Convert km/h → mph
-    let mph = (float speed) * kmh_to_mph
-    // Convert back mph → km/h
-    let kmh = mph * mph_to_kmh
-    speed <- kmh * 1.0<km/h>
+    for i in 1 .. iterations do
+        let mps = (float speed) * kmh_to_mps
+        let mph = mps * mps_to_mph
+        let fts = mph * mph_to_fts
+        let kmh = fts * fts_to_kmh
+        speed <- kmh * 1.0<km/h>
 
-printfn "Final value after %d conversions: %A" iterations speed
+    let difference = abs ((float originalSpeed) - (float speed))
+    let percentageError = (difference / (float originalSpeed)) * 100.0
 
-let difference = abs ((float originalSpeed) - (float speed))
-let percentageError = (difference / (float originalSpeed)) * 100.0
+    printfn "Original: %f" (float originalSpeed)
+    printfn "Final: %f" (float speed)
+    printfn "Difference: %e" difference
+    printfn "Percentage Error: %e%%" percentageError
 
-printfn "Difference: %f" difference
-printfn "Percentage Error: %.10f%%" percentageError
+    0
